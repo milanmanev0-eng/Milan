@@ -1,0 +1,44 @@
+@font-face{font-family:CVInter;src:url(assets/cv-400.woff2);font-weight:400}
+@font-face{font-family:CVInter;src:url(assets/cv-500.woff2);font-weight:500}
+@font-face{font-family:CVInter;src:url(assets/cv-600.woff2);font-weight:600}
+@font-face{font-family:CVInter;src:url(assets/cv-700.woff2);font-weight:700}
+@font-face{font-family:CVReader;src:url(assets/cv-italic.woff2);font-style:italic;font-weight:400}
+.resume{font-family:CVInter,Arial,sans-serif;--serif:CVReader,Georgia,serif}
+@page{size:A4;margin:0}
+body{background:#ddd;color:var(--ink);font-size:10.4pt}
+.resume{background:var(--paper);width:210mm;min-height:297mm;margin:0 auto;padding:11mm 12mm 9mm}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+header img{width:31.5mm;height:42mm;object-fit:contain;flex-shrink:0}
+h1{font-size:76px;line-height:.99;letter-spacing:-.038em;font-weight:690;margin-left:-.048em}
+.role{font-size:32px;line-height:1.08;margin:6px 0 22px;white-space:nowrap}
+.role em{letter-spacing:-.033em}
+address{display:flex;align-items:center;font-size:13.5px;font-style:normal;gap:13px;font-weight:490}
+address a{border-left:1px solid var(--silver);padding-left:13px}
+address a:hover{text-decoration:underline}
+.columns{display:grid;grid-template-columns:1.54fr 1fr;gap:34px;align-items:start}
+section{border-top:1px solid var(--ink);margin-top:20px;padding-top:12px}
+h2{font-size:21.5px;letter-spacing:-.035em;font-weight:610;line-height:1.12;margin-bottom:12px}
+h3,strong{font-size:15.4px;font-weight:620;letter-spacing:-.017em;line-height:1.18}
+h3 span{font-weight:380;margin:0 2px}
+p{color:var(--charcoal);line-height:1.33;letter-spacing:0;text-wrap:pretty}
+.profile p{font-size:15px}
+.profile h2{margin-bottom:7px}
+.meta{color:#464646;font-size:13.2px;font-weight:470;margin:3px 0 4px}
+h3+p:not(.meta){margin-top:4px}
+article+article{margin-top:23px}
+.details p+p{margin-top:9px}
+.details em{font-size:1.1em;letter-spacing:-.018em}
+.education article+article{margin-top:18px}
+.education .meta{margin:2px 0 0}
+.columns>div:first-child p:not(.meta){line-height:1.41}
+.education{margin-top:24px}
+@media screen and (max-width:795px){
+  .resume{width:100%;min-height:0;padding:5vw}
+  header img{width:19vw;height:auto}
+  h1{font-size:10vw}
+  .role{font-size:4.3vw;margin-bottom:1em}
+  address{flex-wrap:wrap;gap:5px 10px}
+  address a{border:0;padding:0}
+  .columns{display:block}
+}
+@media print{body{background:var(--paper);print-color-adjust:exact;-webkit-print-color-adjust:exact}}
