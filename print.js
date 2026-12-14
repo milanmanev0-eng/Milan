@@ -12,7 +12,7 @@ function edition(){
   about:()=>`<figure>${pagePhoto(d.about.photo)}</figure><div>${title("about")}<h3>${d.about.opening}</h3>${paras(d.about.paragraphs)}</div>`,
   approach:()=>`${title("approach")}<div class="rows">${list(d.approach.rows,([label,body],i)=>`<article><span>${number(i)}</span><h3>${label}</h3><p>${body}</p></article>`)}</div>`,
   experience:()=>`<div>${title("experience")}${roles()}</div><figure>${pagePhoto(d.hero.photos[1]||d.about.photo)}</figure>`,
-  skills:()=>`${title("skills")}<div class="rows">${topics()}</div>${d.skills.education.length?'<div class="credentials">'+education()+'</div>':""}`,
+  skills:()=>`${title("skills")}<div class="rows">${topics()}</div><div class="print-tools"><span class="small">${escapeText(d.skills.toolsTitle)}</span><p>${d.skills.tools.map(t=>escapeText(t[0])).join(" · ")}</p></div>${d.skills.education.length?'<div class="credentials">'+education()+'</div>':""}`,
   beyond:()=>`${title("beyond")}<div class="triptych">${list(d.beyond.items,i=>`<article><figure>${pagePhoto(i.photo)}</figure><div class="small">${i.topic}</div><h3>${i.heading}</h3><p>${i.text}</p></article>`)}</div>`,
   faq:()=>`${title("faq")}<div class="answers">${list(d.faq.rows,([q,a],i)=>`<article><span>${number(i)}</span><div><h3>${escapeText(q)}</h3><p>${escapeText(a)}</p></div></article>`)}</div>`,
   contact:()=>`<div class="end">${title("contact")}${icon("star")}</div><div class="last"><div>${paras(d.contact.paragraphs)}</div><div class="links">${contacts()}${docs}<a href="#home">${labels.top} ${icon('up')}</a></div></div>`,

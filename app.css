@@ -233,3 +233,11 @@ a[download]{min-height:44px;touch-action:manipulation}
 .social-pending small{font-size:11px;font-weight:400}
 @media(min-width:961px){.identity .socials+.cta{margin-top:.8vw}}
 @media(max-width:730px){.socials{margin-top:12px;gap:18px}.socials+.cta{margin-top:10px}}
+
+.tools-section{border-top:var(--line);padding-top:2.4em;margin-top:1.6em}
+.tools-section h3{font-size:clamp(25px,2vw,38px)}
+.tools-list{list-style:none;padding:0;margin:2em 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 3vw}
+.tools-list li{border-top:var(--line);display:flex;align-items:center;gap:14px;min-height:86px;padding:16px 0;font-size:clamp(15px,1.1vw,19px);font-weight:520;line-height:1.2}
+.tools-list img{width:32px;height:32px;object-fit:contain;filter:none;flex:none}
+.tools-monogram{width:32px;height:32px;display:grid;place-items:center;flex:none;border:1px solid currentColor;font-size:12px;font-weight:700;letter-spacing:0}
+@media(max-width:730px){.tools-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6vw}.tools-list li{min-height:76px;font-size:15px}}

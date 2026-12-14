@@ -73,6 +73,12 @@ const portfolio = {
       ["Paid social & growth","Learning","Planning campaigns, choosing KPIs, testing creative ideas and understanding acquisition and retention."],
       ["Technology & AI","Exploring","How AI can help me draft variations of a message and how to check those ideas against real audience feedback."]
     ],
+    toolsTitle:"Tools I’m familiar with",
+    tools:[
+      ["Python","python.svg"],["LLM models",""],["GitHub","github.svg"],
+      ["HubSpot CRM","hubspot.svg"],["Microsoft tools",""],["Google Analytics 4","googleanalytics.svg"],
+      ["Meta Ads Manager","meta.svg"],["CapCut",""]
+    ],
     // Add only confirmed records. Use "In progress" for unfinished courses.
     education: [
       // {name:"Course name", provider:"Provider", status:"In progress", url:""},

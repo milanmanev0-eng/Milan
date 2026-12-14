@@ -92,7 +92,9 @@ const sections={
     ${list(d.experience.roles,r=>`<article><h3>${r.role}</h3><div class="small">${[r.company,r.dates].filter(Boolean).join(" · ")}</div><p>${r.text}</p></article>`)}</div></div>`),
   skills:()=>section("skills",`${heading("skills")}<div class="skills">
     ${list(d.skills.groups,([title,level,text])=>`<div><h3>${title}</h3><span class="small">${level}</span><p>${text}</p></div>`)}
-    </div>${d.skills.education.length?`<div class="education"><h3>${labels.education}</h3>${education()}</div>`:""}`),
+    </div><div class="tools-section"><h3>${escapeText(d.skills.toolsTitle)}</h3>
+    <ul class="tools-list">${list(d.skills.tools,([name,logo])=>`<li>${logo?`<img src="assets/tools/${escapeText(logo)}" alt="">`:`<span class="tools-monogram" aria-hidden="true">${escapeText(name==="LLM models"?"AI":name==="Microsoft tools"?"MS":"CC")}</span>`}<span>${escapeText(name)}</span></li>`)}</ul></div>
+    ${d.skills.education.length?`<div class="education"><h3>${labels.education}</h3>${education()}</div>`:""}`),
   projects:projectList,
   beyond:()=>section("beyond",`${heading("beyond")}<div class="life">${list(d.beyond.items,item=>`
     <article>${imageBlock(item.photo)}<div class="small">${item.topic}</div><h3>${item.heading}</h3><p>${item.text}</p></article>`)}</div>`),

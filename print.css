@@ -96,3 +96,7 @@ figure img{position:absolute;inset:0}
 .print-projects[data-count="3"] h3{font-size:27px;margin:11px 0}
 .print-projects[data-count="3"] p{font-size:16px;margin:8px 0}
 .print-projects[data-count="3"] .small{font-size:11px}
+
+#skills .rows article{min-height:76px}
+.print-tools{border-top:1px solid var(--rule);padding-top:16px;display:grid;grid-template-columns:33% 67%;align-items:start}
+.print-tools p{font-size:16px}
