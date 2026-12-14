@@ -261,3 +261,29 @@ a[download]{min-height:44px;touch-action:manipulation}
 .sample em{font-size:clamp(35px,4vw,76px)}
 .sample p{color:var(--graphite);max-width:42ch}
 @media(max-width:800px){.experiment{display:block;margin-top:3em}.sample{margin-top:28px;min-height:390px}}
+
+/* One-time cover entrance and short, user-triggered transitions. */
+.identity h1 span{display:block}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes name-in{
+    from{clip-path:inset(-12% -10% 104%);transform:translateY(.25em)}
+    to{clip-path:inset(-12% -10% -12%);transform:none}
+  }
+  @keyframes cover-in{
+    from{opacity:0;clip-path:inset(0 0 9% 0)}
+    to{opacity:1;clip-path:inset(0)}
+  }
+  .identity h1 span{animation:name-in .63s cubic-bezier(.2,.74,.24,1) backwards}
+  .identity h1 span+span{animation-delay:.1s}
+  .carousel{animation:cover-in .75s cubic-bezier(.2,.74,.24,1) backwards}
+  .slide[aria-hidden=true] img{transform:scale(1.055)}
+  .tools-list li,.question-stamp{transition:opacity .48s,transform .62s cubic-bezier(.2,.74,.24,1)}
+  .question-stamp.waiting{transform:rotate(-19deg) scale(.82)}
+  .tools-list li:nth-child(even){transition-delay:70ms}
+  @media(min-width:731px){
+    .tools-list li:nth-child(4n+3){transition-delay:140ms}
+    .tools-list li:nth-child(4n){transition-delay:210ms}
+  }
+  .kicker svg{transition:transform .7s ease}
+  .kicker:hover svg{transform:rotate(90deg)}
+}

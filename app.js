@@ -32,7 +32,7 @@ function hero(){
     <div class="cover">
       <div class="identity">
         <div class="small kicker">${icon("star")} ${kicker}</div>
-        <h1>${title.join("<br>")}</h1>
+        <h1>${list(title,line=>`<span>${escapeText(line)}</span>`)}</h1>
         <div class="standfirst">${words(headline)}</div>
         <p>${intro}</p>
         ${socials()}
@@ -167,7 +167,7 @@ if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
     if(e.isIntersecting){e.target.classList.remove("waiting");observer.unobserve(e.target)}
   }),{rootMargin:"0px 0px 60px"});
-  document.querySelectorAll(".thought,.photo,.inner h2,.skills>div").forEach(el=>{
+  document.querySelectorAll(".thought,.photo,.inner h2,.skills>div,.tools-list li,.question-stamp").forEach(el=>{
     if(el.getBoundingClientRect().top>innerHeight){el.classList.add("waiting");observer.observe(el)}
   });
 }
@@ -183,8 +183,15 @@ function experiment(){
 }
 const hooks=document.querySelectorAll("[data-hook]");
 hooks.forEach(button=>button.addEventListener("click",()=>{
+  if(button.getAttribute("aria-pressed")==="true")return;
   hooks.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
   const [,headline,note]=d.approach.experiment.options[button.dataset.hook];
   document.querySelector(".sample em").textContent=headline;
   document.querySelector(".sample p").textContent=note;
+  if(matchMedia("(prefers-reduced-motion: no-preference)").matches){
+    document.querySelectorAll(".sample > *").forEach((part,i)=>part.animate?.(
+      [{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"translateY(0)"}],
+      {duration:330,delay:i*55,easing:"ease-out",fill:"backwards"}
+    ));
+  }
 }));
