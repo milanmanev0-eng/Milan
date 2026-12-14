@@ -33,6 +33,69 @@ body{padding-bottom:0}
 .projectbar .actions a:hover{text-decoration:underline}
 .cover .note{font-size:13px;color:var(--muted)}
 @media print{html,body{background:white;scroll-snap-type:none;padding:0}.projectbar,.toc,.footer{display:none!important}.layout{display:block;padding:0;max-width:none}.cover,.slide{break-inside:avoid;box-shadow:none;border:0;margin:0;padding:24px;min-height:0}.cover{min-height:0}.slide{break-before:page}.panel,th,.barline,.admock{print-color-adjust:exact;-webkit-print-color-adjust:exact}.tablewrap{overflow:visible}table{min-width:0}.closing{break-inside:avoid}}
+
+/* Mobile-first reading of the complete proposal. */
+.toc-toggle{display:none}
+.toc-links{min-width:0}
+.slide-head>div{min-width:0}
+.mock-ui .body>div{min-width:0}
+.mock-ui .field{overflow-wrap:anywhere}
+@media screen and (max-width:900px){
+  html{scroll-padding-top:12px}
+  .projectbar{position:relative;flex-wrap:wrap;gap:8px;padding:12px 5vw}
+  .projectbar .brand{font-size:16px;line-height:1.3}
+  .projectbar .actions{width:100%;gap:8px 18px;align-items:center}
+  .projectbar .actions a{display:inline-flex;align-items:center;min-height:44px}
+  .layout{display:block;padding:16px 4vw 48px;max-width:780px}
+  .toc{display:block;padding:0;margin:0 0 18px;border:1px solid var(--line);background:white;overflow:visible}
+  .toc h2{margin:0}
+  .toc-toggle{display:flex;justify-content:space-between;align-items:center;min-height:48px;width:100%;padding:12px 16px;border:0;background:var(--lav);color:var(--ink);font:600 14px/1.4 system-ui;cursor:pointer;text-align:left}
+  .toc-links{padding:8px 16px}
+  .toc-links[hidden]{display:none}
+  .toc-links a{min-height:44px;display:flex;align-items:center;font-size:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .toc h2{display:none}
+  .slide{scroll-margin-top:8px}
+  .cover{scroll-margin-top:8px}
+}
+@media screen and (max-width:620px){
+  body{-webkit-text-size-adjust:100%;overflow-x:clip}
+  .cover{padding:28px 20px;min-height:0}
+  .cover h1{font-size:clamp(39px,11vw,62px);margin:36px 0 22px;overflow-wrap:anywhere}
+  .cover .meta{flex-wrap:wrap;line-height:1.6;margin-top:28px}
+  .cover .sub{font-size:20px}
+  .slide{padding:22px 16px;margin-top:16px}
+  .slide-head{gap:9px;margin-bottom:18px;padding-bottom:16px}
+  .slide-head .slide-number{font-size:20px}
+  .slide h2{font-size:clamp(27px,7.5vw,38px);line-height:1.12;overflow-wrap:anywhere}
+  .slide .dek{font-size:15px}
+  .grid2,.grid3,.grid4,.funnel,.comparison,.mock-ui .body,.budget,.source-list{grid-template-columns:minmax(0,1fr);gap:12px}
+  .panel{padding:17px}
+  .panel .label{font-size:11px;line-height:1.5}
+  .panel h3,.funnel h3{font-size:19px;line-height:1.2}
+  .panel p,.funnel p,.hooks li{font-size:15px;line-height:1.65}
+  .funnel .metric{margin-top:10px}
+  .admock{width:min(100%,310px);justify-self:center;min-height:310px;gap:22px}
+  .admock .headline{font-size:clamp(26px,8vw,35px)}
+  .mock-ui .top{flex-wrap:wrap;gap:8px;font-size:13px}
+  .mock-ui .body{padding:12px;font-size:14px}
+  .mock-ui .field{padding:11px}
+  .mock-ui .field strong{display:block;margin-top:4px}
+  .timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .timeline span{font-size:14px}
+  .source-list a{display:flex;align-items:center;min-height:44px;font-size:15px;overflow-wrap:anywhere}
+  .closing{padding:22px 16px}
+  .footer{flex-wrap:wrap}
+  .tablewrap{overflow:visible}
+  .tablewrap table{min-width:0;display:block;font-size:14px}
+  .tablewrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .tablewrap tbody{display:grid;gap:12px}
+  .tablewrap tr{display:block;padding:12px 14px;border:1px solid var(--line)}
+  .tablewrap td{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;text-align:right;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+  .tablewrap td:first-child{font-size:19px;text-align:left;padding-top:4px}
+  .tablewrap td:not(:first-child)::before{content:attr(data-label);text-align:left;color:var(--muted);flex:1;font-size:13px}
+  .tablewrap td:last-child{border-bottom:0}
+}
+@media print{.toc-links{display:block!important}.tablewrap table{display:table}.tablewrap thead{position:static;width:auto;height:auto;clip-path:none;white-space:normal;display:table-header-group}.tablewrap tbody{display:table-row-group}.tablewrap tr{display:table-row}.tablewrap td{display:table-cell}.tablewrap td::before{content:none!important}}
 </style>
 <link rel="canonical" href="https://milanmanev0-eng.github.io/Milan/afrodite-levande.html">
 <script>try{const u=new URL(location.href);if(u.searchParams.get("utm_source")==="chatgpt.com"){u.searchParams.delete("utm_source");history.replaceState(history.state,"",u.pathname+u.search+u.hash);}}catch(e){}</script>
@@ -45,6 +108,8 @@ body{padding-bottom:0}
 <div class="layout">
 <aside class="toc" aria-label="Project contents">
 <h2>Complete proposal · 15 pages</h2>
+<button class="toc-toggle" type="button" aria-expanded="true" aria-controls="proposal-contents">Contents · 15 sections <span aria-hidden="true">−</span></button>
+<div class="toc-links" id="proposal-contents">
 <a href="#p01">01 · Campaign proposal</a>
 <a href="#p02">02 · Brand and goal</a>
 <a href="#p03">03 · Competitor research</a>
@@ -60,6 +125,7 @@ body{padding-bottom:0}
 <a href="#p13">13 · Tracking and testing</a>
 <a href="#p14">14 · Optimization</a>
 <a href="#p15">15 · Sources and next steps</a>
+</div>
 </aside>
 <main>
 <section class="cover" id="p01">
@@ -180,9 +246,9 @@ body{padding-bottom:0}
   <div class="tablewrap"><table>
     <thead><tr><th>Scenario</th><th>Ad cost / order</th><th>Orders</th><th>New buyers*</th><th>Total cost / new buyer</th><th>After campaign costs**</th></tr></thead>
     <tbody>
-      <tr><td><strong>Upside</strong></td><td>€16.67</td><td>90</td><td>72</td><td>€27.78</td><td>+€700</td></tr>
-      <tr><td><strong>Base</strong></td><td>€20.00</td><td>75</td><td>60</td><td>€33.33</td><td>+€250</td></tr>
-      <tr><td><strong>Downside</strong></td><td>€30.00</td><td>50</td><td>40</td><td>€50.00</td><td>−€500</td></tr>
+      <tr><td data-label="Scenario"><strong>Upside</strong></td><td data-label="Ad cost / order">€16.67</td><td data-label="Orders">90</td><td data-label="New buyers">72</td><td data-label="Total cost / new buyer">€27.78</td><td data-label="After campaign costs">+€700</td></tr>
+      <tr><td data-label="Scenario"><strong>Base</strong></td><td data-label="Ad cost / order">€20.00</td><td data-label="Orders">75</td><td data-label="New buyers">60</td><td data-label="Total cost / new buyer">€33.33</td><td data-label="After campaign costs">+€250</td></tr>
+      <tr><td data-label="Scenario"><strong>Downside</strong></td><td data-label="Ad cost / order">€30.00</td><td data-label="Orders">50</td><td data-label="New buyers">40</td><td data-label="Total cost / new buyer">€50.00</td><td data-label="After campaign costs">−€500</td></tr>
     </tbody>
   </table></div>
   <p class="target">Aim to spend less than €30 in total for each new customer before increasing budget.</p>
@@ -234,5 +300,8 @@ body{padding-bottom:0}
 </main>
 </div>
 <script>document.getElementById("print-proposal").addEventListener("click",function(e){e.preventDefault();window.print();});</script>
+<script>
+(function(){const btn=document.querySelector('.toc-toggle'),links=document.getElementById('proposal-contents'),small=matchMedia('(max-width:900px)');function toggle(open){links.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.querySelector('span').textContent=open?'−':'+';}function sync(){toggle(!small.matches);}sync();small.addEventListener('change',sync);btn.addEventListener('click',()=>toggle(links.hidden));links.addEventListener('click',e=>{if(small.matches&&e.target.closest('a')){const target=document.querySelector(e.target.closest('a').getAttribute('href'));toggle(false);if(target){e.preventDefault();history.pushState(null,'', '#'+target.id);target.scrollIntoView({block:'start'});target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}}});})();
+</script>
 </body>
 </html>
