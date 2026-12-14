@@ -40,7 +40,7 @@ function hero(){
         ${local("about",labels.about,"down")}</div>
       </div>
       <div class="carousel" role="region" aria-label="Photo gallery" aria-roledescription="carousel">
-        <div class="slides">${list(photos,(p,i)=>`<div class="slide" aria-hidden="${!!i}">${photo(p,i?"lazy":"eager")}</div>`)}</div>
+        <div class="photo-note" aria-hidden="true">PEOPLE / IDEAS / DATA</div><div class="slides">${list(photos,(p,i)=>`<div class="slide" aria-hidden="${!!i}">${photo(p,i?"lazy":"eager")}</div>`)}</div>
         ${photos.length>1?`<div class="controls">
         <div class="counter"><span aria-live="polite" id="count">01</span><span class="meter"><b></b></span>${number(photos.length-1)}</div>
         <div class="arrows"><button aria-label="Previous photograph" data-step="-1">${icon("left")}</button><button aria-label="Next photograph" data-step="1">${icon("right")}</button></div>
@@ -84,10 +84,10 @@ const sections={
   home:()=>`<section id="home">${hero()}</section>`,
   about:()=>section("about",`<div class="about-grid">${imageBlock(d.about.photo)}<div>${heading("about")}
     <h3>${d.about.opening}</h3>${paras(d.about.paragraphs)}</div></div>
-    <blockquote>“${d.about.quote}”</blockquote>`),
+    <div class="about-quote"><blockquote>“${d.about.quote}”</blockquote><span class="question-stamp" aria-hidden="true">WHY<br>NOT?</span></div>`),
   approach:()=>section("approach",`${heading("approach")}<div class="thoughts">
     ${list(d.approach.rows,([title,text],i)=>`<div class="thought"><span>${number(i)}</span><h3>${title}</h3><p>${text}</p></div>`)}
-    </div>`,"dark"),
+    </div>${experiment()}`,"dark"),
   experience:()=>section("experience",`<div class="split">${heading("experience")}<div>
     ${list(d.experience.roles,r=>`<article><h3>${r.role}</h3><div class="small">${[r.company,r.dates].filter(Boolean).join(" · ")}</div><p>${r.text}</p></article>`)}</div></div>`),
   skills:()=>section("skills",`${heading("skills")}<div class="skills">
@@ -171,3 +171,20 @@ if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce
     if(el.getBoundingClientRect().top>innerHeight){el.classList.add("waiting");observer.observe(el)}
   });
 }
+
+function experiment(){
+  const x=d.approach.experiment;
+  if(!x)return "";
+  return `<div class="experiment"><div>
+    <h3>${escapeText(x.title)}</h3><p>${escapeText(x.prompt)}</p>
+    <div role="group" aria-label="Choose a headline">${list(x.options,([label],i)=>`<button data-hook="${i}" aria-pressed="${i===0}">${escapeText(label)}</button>`)}</div>
+    <p>${escapeText(x.measure)}</p></div>
+    <div class="sample" aria-live="polite" aria-atomic="true"><em>${escapeText(x.options[0][1])}</em><p>${escapeText(x.options[0][2])}</p></div></div>`;
+}
+const hooks=document.querySelectorAll("[data-hook]");
+hooks.forEach(button=>button.addEventListener("click",()=>{
+  hooks.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+  const [,headline,note]=d.approach.experiment.options[button.dataset.hook];
+  document.querySelector(".sample em").textContent=headline;
+  document.querySelector(".sample p").textContent=note;
+}));

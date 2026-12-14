@@ -241,3 +241,23 @@ a[download]{min-height:44px;touch-action:manipulation}
 .tools-list img{width:32px;height:32px;object-fit:contain;filter:none;flex:none}
 .tools-monogram{width:32px;height:32px;display:grid;place-items:center;flex:none;border:1px solid currentColor;font-size:12px;font-weight:700;letter-spacing:0}
 @media(max-width:730px){.tools-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6vw}.tools-list li{min-height:76px;font-size:15px}}
+
+/* A quiet editorial note on the portrait */
+.photo-note{position:absolute;z-index:2;top:24px;right:25px;padding:8px 10px;background:var(--paper);color:var(--ink);font-size:10px;font-weight:650;letter-spacing:.12em;line-height:1}
+@media(max-width:730px){.photo-note{top:16px;right:16px;font-size:9px}}
+
+.about-quote{position:relative}
+.about-quote blockquote{margin-bottom:0}
+.question-stamp{position:absolute;right:1%;bottom:6%;width:clamp(78px,8vw,144px);aspect-ratio:1;border:1px solid var(--ink);border-radius:50%;display:grid;place-content:center;text-align:center;transform:rotate(11deg);font-size:clamp(12px,1.2vw,22px);font-weight:680;line-height:1.05;letter-spacing:.02em}
+@media(max-width:730px){.about-quote blockquote{width:100%}.question-stamp{position:static;margin:22px 0 0 auto;width:72px;font-size:11px}}
+.experiment{margin-top:5em;display:grid;grid-template-columns:39% 53%;gap:8%;align-items:center}
+.experiment h3{font-size:clamp(32px,3vw,60px)}
+.experiment p{margin-top:1.3em}
+.experiment [role=group]{display:flex;gap:10px;margin-top:1.5em;flex-wrap:wrap}
+.experiment button{border:1px solid;border-radius:30px;padding:0 1em;min-height:44px;font-size:14px}
+.experiment button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.experiment button:focus-visible{outline-color:white}
+.sample{background:var(--paper);color:var(--ink);padding:clamp(24px,4vw,70px);min-height:32vw;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.sample em{font-size:clamp(35px,4vw,76px)}
+.sample p{color:var(--graphite);max-width:42ch}
+@media(max-width:800px){.experiment{display:block;margin-top:3em}.sample{margin-top:28px;min-height:390px}}

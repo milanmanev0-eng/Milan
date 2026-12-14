@@ -28,7 +28,7 @@ const portfolio = {
     headline:["Curious about people.", "Fascinated by what makes them act."],
     intro:"I’m Milan, a junior paid social and growth marketer with a background in sales and a growing interest in where creativity, psychology and data meet.",
     photos:[
-      ["assets/21.jpg","A jagged mountain summit above a bank of clouds","54% 50%"],
+      ["assets/milan-cv.jpeg","Milan smiling in a white shirt","50% 0%"],
       ["assets/11.jpg","Glass towers framing a patch of sky","50% 50%"],
       ["assets/15.jpg","An open road through a rocky canyon","50% 58%"]
     ]
@@ -47,6 +47,15 @@ const portfolio = {
   },
   approach: {
     title:["How I","think."],
+    experiment:{
+      title:"One dessert. Two invitations.",
+      prompt:"For The Culinary Passport, I’d try two openings for the same Reel. Which would you send to a friend?",
+      options:[
+        ["A · Curiosity","Where can a spoon take you this Wednesday?","I’d let the first bite hint at the country and save the reveal for the end."],
+        ["B · Connection","You’ve said “we should catch up” three times. How about dessert on Wednesday?","I’d use a line that reminds you of someone you’ve been meaning to see."]
+      ],
+      measure:"I’d keep the footage, audience and budget the same, then compare shares per 1,000 views and cost per reservation."
+    },
     rows:[
       ["I observe.","I pay attention to the pause after a question, the word someone repeats or the point where a viewer stops watching."],
       ["I question.","If a message gets more clicks, I want to know who clicked and what they expected to find."],
