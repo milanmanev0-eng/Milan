@@ -90,7 +90,7 @@ const portfolio = {
     ],
     // Add only confirmed records. Use "In progress" for unfinished courses.
     education: [
-      // {name:"Course name", provider:"Provider", status:"In progress", url:""},
+      {name:"Social Media Marketing Certification", provider:"HubSpot Academy", status:"Completed · 2026"}
     ]
   },
   projects: {
@@ -137,6 +137,24 @@ const portfolio = {
         cover:["assets/culinary-passport-cover.jpg","The Culinary Passport concept, a passport beside a dessert","50% 50%"],
         intro:"A Wednesday dessert concept designed to bring people together, encourage return visits and explore the economics of a local restaurant pilot.",
         skills:["Campaign planning","Customer engagement","Measurement"]
+      },
+      {
+        slug:"afrodite-levande",
+        published:true,
+        page:"afrodite-levande.html",
+        title:"Afrodite.Levande — #PassTheRitual",
+        category:"Paid social & brand campaign",
+        status:"Independent campaign proposal",
+        cover:["assets/afrodite-levande-cover.svg","Afrodite.Levande campaign artwork: Passed down. Made mine.","50% 50%"],
+        intro:"A Greek skincare campaign proposal connecting inherited beauty rituals with a younger audience through creator-led storytelling, paid social and a measurable four-week activation plan.",
+        skills:["Audience research","Campaign strategy","Creator marketing","Meta Ads","Budgeting & measurement"],
+        sections:[
+          {title:"The brief",text:["The proposal explores how a premium, Mediterranean-inspired skincare brand can reach women aged 27–39 while retaining its existing 40–55 audience.","The strategic direction is to preserve the brand’s Greek identity and premium positioning while making its story more relevant to younger customers."]},
+          {title:"The audience insight",text:["The campaign connects generations through a shared beauty ritual. The audience is invited to share a ritual someone taught them, show how they made it their own, and pass it on."]},
+          {title:"The creative platform",text:["#PassTheRitual is built around three actions: show the ritual, make it your own, then pass it on. Creative hooks include “She taught me this” and “The ritual I kept from my mum.”"]},
+          {title:"Activation & media plan",text:["The four-week plan begins with creator seeding and awareness, moves into engagement, amplifies the strongest creator videos, then introduces product demos and an approved offer.","The proposed €2,000 test allocation is €1,500 for Meta media, €300 for creators and €200 for editing or contingency."]},
+          {title:"Measurement & optimization",text:["The proposal covers Meta Pixel and purchase-event checks, creative testing, cost-per-purchase monitoring and a day 1–28 optimization schedule.","All budgets, audiences, commercial scenarios and expected outcomes are planning assumptions. This is an independent proposal and has not been launched."]}
+        ]
       },
       // Paste additional projects from templates/project.js here.
     ]
