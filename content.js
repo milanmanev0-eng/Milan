@@ -101,7 +101,7 @@ const portfolio = {
     items:[
       {
         slug:"audience-analysis",
-        published:true,
+        published:false,
         page:"audience-analysis.html",
         title:"Who stays after the click?",
         category:"YouTube content & audience analysis",
