@@ -24,9 +24,9 @@ const portfolio = {
   },
   hero: {
     title:["MILAN","MANEV."],
-    kicker:"Digital marketing portfolio",
+    kicker:"Junior paid social and growth marketer",
     headline:["Curious about people.", "Fascinated by what makes them act."],
-    intro:"I’m Milan, an aspiring marketer with a background in sales and a growing interest in where creativity, psychology and data meet.",
+    intro:"I’m Milan, a junior paid social and growth marketer with a background in sales and a growing interest in where creativity, psychology and data meet.",
     photos:[
       ["assets/21.jpg","A jagged mountain summit above a bank of clouds","54% 50%"],
       ["assets/11.jpg","Glass towers framing a patch of sky","50% 50%"],
@@ -108,7 +108,7 @@ const portfolio = {
         sections:[
           {title:"The story",text:["During my time at Scylla, I got to know guests over the course of a river cruise. A conversation about my ambition to become a travel adviser led, a month later, to an introduction."]},
           {title:"The opportunity",text:["Two travellers were interested in booking a European cruise. I knew I did not have the experience or authorization to arrange it independently, so I introduced them to Rosa, a licensed travel adviser."]},
-          {title:"The outcome",text:["Rosa handled the booking. We split the 18% commission equally, and my 9% share came to $800."]},
+          {title:"The outcome",text:["Rosa handled the booking. We split the 18% commission equally, and my 9% share came to $800. The experience showed me how trust built over time can shape a decision when the right moment arrives."]},
           {title:"Read the journal",text:["The original two-page journal shares the full story and what the experience meant to me."]}
         ]
       },
@@ -150,7 +150,7 @@ const portfolio = {
     title:["Let’s start a","conversation."],
     paragraphs:[
       "I’m looking for an opportunity to learn, contribute and grow alongside people who are passionate about marketing.",
-      "My goal is to work in growth marketing at a creative or digital agency. If you think I could be a good addition to your team, I’d love to hear from you."
+      "I’m looking for a junior paid social and growth marketing opportunity at a creative or digital agency. If you think I could be a good addition to your team, I’d love to hear from you."
     ]
   }
 };
