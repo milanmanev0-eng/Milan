@@ -112,6 +112,17 @@ const portfolio = {
           {title:"Read the journal",text:["The original two-page journal shares the full story and what the experience meant to me."]}
         ]
       },
+      {
+        slug:"culinary-passport",
+        published:true,
+        page:"culinary-passport.html",
+        title:"The Culinary Passport",
+        category:"Local marketing & customer engagement",
+        status:"Independent proposal",
+        cover:["assets/culinary-passport-cover.jpg","The Culinary Passport concept, a passport beside a dessert","50% 50%"],
+        intro:"A Wednesday dessert concept designed to bring people together, encourage return visits and explore the economics of a local restaurant pilot.",
+        skills:["Campaign planning","Customer engagement","Measurement"]
+      },
       // Paste additional projects from templates/project.js here.
     ]
   },

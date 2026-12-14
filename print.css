@@ -89,3 +89,10 @@ figure img{position:absolute;inset:0}
 .print-projects[data-count="2"] h3{font-size:30px;margin:12px 0}
 .print-projects[data-count="2"] p{font-size:17px;margin:8px 0}
 .print-projects[data-count="2"] p.small{font-size:12px}
+
+.print-projects[data-count="3"]{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.print-projects[data-count="3"] article{display:block;padding-top:18px}
+.print-projects[data-count="3"] figure{height:175px;margin-bottom:17px}
+.print-projects[data-count="3"] h3{font-size:27px;margin:11px 0}
+.print-projects[data-count="3"] p{font-size:16px;margin:8px 0}
+.print-projects[data-count="3"] .small{font-size:11px}
