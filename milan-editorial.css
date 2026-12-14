@@ -877,3 +877,46 @@ a svg {
     font-size: min(8.5vw, 14svh);
   }
 }
+
+/* Mobile portfolio: native scrolling, comfortable reading and safe-area controls. */
+@media screen and (max-width: 760px) {
+  html:has(#magazine) {
+    --bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+    --top: calc(60px + env(safe-area-inset-top, 0px));
+    scroll-snap-type: none;
+  }
+  body:has(#magazine) { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+  body:has(#magazine) > header { padding-top: env(safe-area-inset-top, 0px); }
+  body:has(#magazine) > footer { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  #magazine .page { min-height: 0; padding: 42px 6vw; align-content: start; scroll-snap-align: none; }
+  #magazine .hero { padding-top: 18px; gap: 18px; }
+  #magazine .hero-photo { width: 100%; }
+  #magazine .hero-photo img { height: clamp(235px, 37svh, 400px); }
+  #magazine .hero h1 { font-size: clamp(48px, 13vw, 78px); }
+  #magazine .page h2 { font-size: clamp(32px, 9.2vw, 52px); overflow-wrap: anywhere; }
+  #magazine .copy, #magazine .projects, #magazine .life { max-width: 100%; }
+  #magazine .eyebrow { font-size: 11px; letter-spacing: .12em; line-height: 1.5; }
+  #magazine p { line-height: 1.6; }
+  #magazine .fine { font-size: 13px; }
+  #magazine .project { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  #magazine .project img { margin: 0; aspect-ratio: 16/10; height: auto; object-fit: contain; background: #f5f0e8; }
+  #magazine .project h3 { font-size: clamp(24px, 7vw, 32px); overflow-wrap: anywhere; }
+  #magazine .project p { font-size: 15px; }
+  #magazine .project-link, #magazine .proposal-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; }
+  #magazine .tools { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px 8px; }
+  #magazine .tools li { grid-column: auto; transform: none; min-width: 0; overflow-wrap: anywhere; }
+  #magazine .tools img { width: clamp(52px, 17vw, 76px); }
+  #magazine .metrics strong { font-size: clamp(44px, 12vw, 70px); }
+  #magazine .contact-links { align-items: stretch; flex-direction: column; gap: 8px; }
+  #magazine .contact-links a { min-height: 44px; display: flex; align-items: center; margin-top: 0; }
+  #magazine .cta { justify-content: space-between; gap: 16px; min-height: 48px; }
+  #magazine .faq summary { min-height: 44px; }
+  body:has(#magazine) #menu { min-height: 44px; min-width: 60px; }
+  body:has(#magazine) nav a { min-height: 44px; font-size: 13px; }
+  body:has(#magazine) .footer-label { width: 90px; font-size: 11px; }
+}
+@media screen and (max-width: 360px) {
+  #magazine .page { padding-inline: 18px; }
+  body:has(#magazine) > footer { gap: 7px; padding-inline: 12px; }
+  body:has(#magazine) .footer-label { width: 72px; }
+}
